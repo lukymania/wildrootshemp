@@ -30,8 +30,17 @@
     {%- assign seo_title = 'Wild Roots Hemp | Nano-Hemp Wellness' -%}
     {%- assign seo_description = 'Shop nano-hemp wellness products for daily balance, evening routines, targeted topical use, recovery, and pets. Simple formulas and third-party testing.' -%}
   {%- elsif request.page_type == 'page' and page.handle == 'the-science' -%}
-    {%- assign seo_title = 'Nano-Hemp Science & Absorption | Wild Roots Hemp' -%}
-    {%- assign seo_description = 'Learn how Wild Roots nano-fragmentation creates particles under 100 nanometers for faster absorption, consistent delivery, and cleaner hemp wellness.' -%}
+    {%- assign seo_title = 'Nano-Hemp Science & Formulation | Wild Roots Hemp' -%}
+    {%- assign seo_description = 'Learn how nano-hemp formulations disperse in water, how droplet size is measured, and what to look for in particle size and batch reports.' -%}
+  {%- elsif request.page_type == 'page' and page.handle == 'nano-hemp-guide' -%}
+    {%- assign seo_title = 'Nano-Hemp Buyer’s Guide | Wild Roots Hemp' -%}
+    {%- assign seo_description = 'Compare nano-hemp products by particle size, lab testing, ingredients and cost per labeled serving. Learn how to read a COA and a particle size report.' -%}
+  {%- elsif request.page_type == 'article' and article.handle == 'news/nano-hemp-buyers-guide' -%}
+    {%- assign seo_title = 'How to Read Nano-Hemp Lab Reports | Wild Roots Hemp' -%}
+    {%- assign seo_description = 'Learn what to look for in a particle size report, what batch testing covers, and how to compare the information on nano-hemp labels.' -%}
+  {%- elsif request.page_type == 'article' and article.handle == 'news/nano-hemp-delivery-science' -%}
+    {%- assign seo_title = 'Nano-Hemp Delivery Science | Wild Roots Hemp' -%}
+    {%- assign seo_description = 'Read the Wild Roots white paper on formulation science, particle size measurement, skin barriers and batch testing.' -%}
   {%- elsif request.page_type == 'page' and page.handle == 'our-story' -%}
     {%- assign seo_title = 'Our Story | Wild Roots Hemp' -%}
     {%- assign seo_description = 'Meet the family behind Wild Roots Hemp and discover how Midwest values, West Coast living, and nano-science shaped our transparent wellness brand.' -%}
@@ -49,7 +58,7 @@
       {%- unless page_title contains shop.name %} | {{ shop.name }}{% endunless -%}
     {%- endcapture -%}
     {%- assign seo_title = seo_title | strip -%}
-    {%- assign seo_description = page_description | default: shop.description | strip_html | strip_newlines | truncate: 155 -%}
+    {%- assign seo_description = page_description | default: shop.description | strip_html | strip_newlines | strip | truncate: 155 -%}
   {%- endif -%}
 
   <title>{{ seo_title | escape }}</title>
